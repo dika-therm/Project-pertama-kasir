@@ -55,9 +55,9 @@ protected void datatable() {
     protected void kosong() {
         txtid.setText("");
         txtnm.setText("");
-        buttonGroup1.clearSelection(); // Ini buat nge-reset bulatan Radio Button
+        buttonGroup1.clearSelection();
         txttelp.setText("");
-        cbagama.setSelectedIndex(0);   // Balikin Combo Box ke pilihan paling atas
+        cbagama.setSelectedIndex(0); 
         txtpass.setText("");
         txtalamat.setText("");
     }
@@ -337,7 +337,6 @@ String jenis = "";
             jenis = "Perempuan";
         }
         
-        // Tanda tanya ada 7 menyesuaikan jumlah kolom di database
         String sql = "insert into kasir values (?,?,?,?,?,?,?)";
         try {
             PreparedStatement stat = conn.prepareStatement(sql);
@@ -405,7 +404,7 @@ String jenis = "";
             stat.setString(4, cbagama.getSelectedItem().toString());
             stat.setString(5, txtpass.getText());
             stat.setString(6, txtalamat.getText());
-            stat.setString(7, txtid.getText()); // ID taruh di urutan ke-7 untuk acuan WHERE
+            stat.setString(7, txtid.getText());
 
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "Data Berhasil Diubah");

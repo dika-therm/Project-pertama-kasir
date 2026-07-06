@@ -28,7 +28,7 @@ protected void datatable() {
         ResultSet hasil = stat.executeQuery(sql);
         while (hasil.next()) {
             String a = hasil.getString("id");
-            String b = hasil.getString("nmplgn"); // Ini yang semalem kita revisi ada 'n'-nya
+            String b = hasil.getString("nmplgn");
             String c = hasil.getString("jenis");
             String d = hasil.getString("telepon");
             String e = hasil.getString("alamat");
@@ -307,7 +307,7 @@ String jenis = null;
         try {
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, txtid.getText());
-            stat.setString(2, txtnm.getText()); // nmplgn di database
+            stat.setString(2, txtnm.getText());
             stat.setString(3, jenis);
             stat.setString(4, txttelp.getText());
             stat.setString(5, txtalamat.getText());
@@ -315,7 +315,6 @@ String jenis = null;
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "Data Berhasil Disimpan");
             
-            // Memanggil method datatable biar tabel langsung refresh
             datatable();
             kosong();
             
@@ -399,7 +398,6 @@ Object[] Baris = {"ID Pelanggan", "Nama Pelanggan", "Jenis Kelamin", "No Telepon
         tabmode = new DefaultTableModel(null, Baris);
         tblplgn.setModel(tabmode);
         
-        // Kueri SQL pakai klausa LIKE dan % untuk nyari kata yang mirip-mirip
         String sql = "SELECT * FROM pelanggan WHERE id LIKE '%" + txtcari.getText() + "%' OR nmplgn LIKE '%" + txtcari.getText() + "%'";
         
         try {

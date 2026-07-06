@@ -369,7 +369,6 @@ Object[] Baris = {"ID Barang", "Nama Barang", "Jenis", "Harga Beli", "Harga Jual
         tabmode = new DefaultTableModel(null, Baris);
         tblbarang.setModel(tabmode);
         
-        // Kueri SQL pakai klausa LIKE buat nyari ID atau Nama Barang
         String sql = "SELECT * FROM barang WHERE id LIKE '%" + txtcari.getText() + "%' OR nmbrg LIKE '%" + txtcari.getText() + "%'";
         
         try {
